@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventurisla | Tiendita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-container">
+            <img src="isotipo.aventurisla.jpg" alt="Isotipo Aventurisla" class="isotipo">
+            <span class="brand-name">Aventurisla</span>
+        </a>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="tienda.html">Tiendita</a>
+            <a href="excursiones.html">Excursiones</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="titulo-principal">Tiendita Aventurisla</h1>
+
+        <div class="search-container">
+            <input type="text" id="shop-search" placeholder="Buscar un juego... (ej: serrana)">
+        </div>
+
+        <div class="grid-tienda" id="product-grid">
+            <div class="producto-card">
+                <a href="producto-humedales.html" class="enlace-producto">
+                    <div class="img-container">
+                        <img src="producto.humedales.jpg" alt="Expedición Humedales">
+                    </div>
+                    <h3>Expedición Humedales</h3>
+                </a>
+                <p class="descripcion-corta">Juego de cartas para explorar la flora y fauna de los humedales argentinos.</p>
+                <div class="precio">$30.000</div>
+            </div>
+
+            <div class="producto-card">
+                <a href="producto-mini.html" class="enlace-producto">
+                    <div class="img-container">
+                        <img src="producto.humedales_mini.jpg" alt="Expedición Humedales MINI">
+                    </div>
+                    <h3>Expedición Humedales MINI</h3>
+                </a>
+                <p class="descripcion-corta">Versión de bolsillo para llevar y aprender sobre el humedal a todos lados.</p>
+                <div class="precio">$16.000</div>
+            </div>
+
+            <div class="producto-card">
+                <a href="producto-serrana.html" class="enlace-producto">
+                    <div class="img-container">
+                        <img src="producto.serrana.jpg" alt="Expedición Serrana">
+                    </div>
+                    <h3>Expedición Serrana</h3>
+                </a>
+                <p class="descripcion-corta">Descubre la biodiversidad de las sierras de Córdoba y San Luis jugando.</p>
+                <div class="precio">$30.000</div>
+            </div>
+
+            <div class="producto-card">
+                <a href="producto-caza.html" class="enlace-producto">
+                    <div class="img-container">
+                        <img src="producto.cazaresiduos.jpg" alt="Caza Residuos">
+                    </div>
+                    <h3>Caza Residuos</h3>
+                </a>
+                <p class="descripcion-corta">Transforma la ciudad en un tablero para convertirte en héroe del reciclaje.</p>
+                <div class="precio">$40.000</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 Aventurisla - Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="https://wa.me/5493412179557" target="_blank">WhatsApp</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('shop-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const products = document.querySelectorAll('.producto-card');
+
+            products.forEach(product => {
+                const title = product.querySelector('h3').innerText.toLowerCase();
+                const description = product.querySelector('.descripcion-corta').innerText.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    product.style.display = 'flex';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

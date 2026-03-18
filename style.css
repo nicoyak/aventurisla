@@ -1,0 +1,296 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+
+:root {
+    --color-primario-verde: #88b74e;
+    --color-secundario-azul: #92d7f7;
+    --color-acento-naranja: #e7865d;
+    --color-fondo-crema: #fffceb;
+    --color-texto-marron: #7c3b24;
+    --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Aplicando la tipografía especial a los títulos */
+h1, h2, h3, .brand-name, .rectangulo {
+    font-family: 'ITC Motter Corpus Condensed', 'Alfa Slab One', cursive;
+    font-weight: normal;
+}
+
+body {
+    background-color: var(--color-fondo-crema);
+    color: var(--color-texto-marron);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header (Igual que antes) */
+header {
+    background-color: white;
+    padding: 1rem 2rem;
+    box-shadow: var(--sombra-suave);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--color-texto-marron);
+}
+
+.isotipo {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.brand-name {
+    font-size: 2rem;
+    color: var(--color-primario-verde);
+}
+
+nav a {
+    color: var(--color-texto-marron);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-primario-verde);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex: 1;
+}
+
+/* --- NUEVA ESTRUCTURA DEL INICIO --- */
+.titulo-principal {
+    text-align: center;
+    font-size: 3.5rem;
+    color: var(--color-primario-verde);
+    margin-bottom: 1rem;
+}
+
+.rectangulos-nav {
+    display: flex;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.rectangulo {
+    flex: 1;
+    min-width: 280px;
+    padding: 4rem 2rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 2.5rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra-suave);
+    color: white;
+}
+
+.rectangulo.tienda {
+    background-color: var(--color-primario-verde);
+}
+
+.rectangulo.tienda:hover {
+    background-color: var(--color-acento-naranja);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(231, 134, 93, 0.4);
+}
+
+.rectangulo.excursiones {
+    background-color: var(--color-secundario-azul);
+    color: var(--color-texto-marron);
+}
+
+.rectangulo.excursiones:hover {
+    background-color: var(--color-acento-naranja);
+    color: white;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(231, 134, 93, 0.4);
+}
+
+.sobre-nosotros {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.sobre-nosotros h2 {
+    font-size: 2.8rem;
+    color: var(--color-acento-naranja);
+    margin-bottom: 2rem;
+}
+
+.equipo-img {
+    width: 100%;
+    max-width: 700px;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.mision {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: var(--sombra-suave);
+    border-left: 8px solid var(--color-secundario-azul);
+    font-size: 1.1rem;
+}
+
+/* --- TIENDA Y PRODUCTOS --- */
+.search-container {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#shop-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 2px solid var(--color-secundario-azul);
+    border-radius: 25px;
+}
+
+.grid-tienda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.producto-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--sombra-suave);
+    text-align: center;
+}
+
+.enlace-producto {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s;
+    display: block;
+}
+
+.enlace-producto:hover {
+    transform: scale(1.03);
+}
+
+/* SOLUCIÓN PARA LAS IMÁGENES */
+.img-container {
+    width: 100%;
+    height: 220px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fafafa; /* Fondo suave por si la imagen es angosta */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ajusta sin recortar ni deformar */
+}
+
+.producto-card h3 {
+    color: var(--color-texto-marron);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.descripcion-corta {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.precio {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--color-primario-verde);
+    margin: 1rem 0;
+}
+
+/* Botones y Footer */
+.btn-whatsapp {
+    display: block;
+    background-color: #25D366;
+    color: white;
+    padding: 1rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.2rem;
+    transition: background-color 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe57;
+}
+
+.btn-volver {
+    display: inline-block;
+    background-color: var(--color-secundario-azul);
+    color: var(--color-texto-marron);
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+footer {
+    background-color: var(--color-primario-verde);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    margin-top: auto;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
